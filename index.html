@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DSA pattern cheatsheet</title>
+    <meta
+      name="description"
+      content="High-signal LeetCode / DSA interview cheatsheet: mental models, loop invariants, and micro-templates for Tier-1 product companies."
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <button type="button" class="menu-toggle" id="menu">Patterns</button>
+    <div class="shell">
+      <aside class="sidebar" id="sidebar">
+        <div class="brand">
+          <h1>DSA pattern cheatsheet</h1>
+          <p>Invariants over APIs. Python maps 1:1 to Java.</p>
+        </div>
+        <nav id="nav"></nav>
+      </aside>
+      <main class="main">
+        <p class="lede">
+          Mechanical rules that stop off-by-one bugs in Tier-1 DSA rounds.
+          Read the constraint, lock the pattern, then write the loop so the
+          invariant cannot break.
+        </p>
+        <div class="stats">
+          <div class="stat"><strong>11</strong><span>Must-drill families</span></div>
+          <div class="stat"><strong>3</strong><span>Added high-ROI topics</span></div>
+          <div class="stat"><strong>3</strong><span>Parked as situational</span></div>
+        </div>
+        <p class="note">
+          Added: heaps / Top-K, linked lists, prefix / difference arrays.
+          Parked: XOR trie, bitmask DP, interval DP. Fenwick and KMP omitted.
+        </p>
+        <hr class="hr" />
+        <article id="page"></article>
+      </main>
+    </div>
+    <script src="./content.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
