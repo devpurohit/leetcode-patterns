@@ -1,44 +1,55 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>DSA pattern cheatsheet</title>
+    <title>DSA Patterns</title>
     <meta
       name="description"
-      content="High-signal LeetCode / DSA interview cheatsheet: mental models, loop invariants, and micro-templates for Tier-1 product companies."
+      content="Learn the interview patterns, not the APIs. Each topic has a plain-English explanation, a worked example, and a Java template you can write from memory."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+      rel="stylesheet"
     />
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
-    <button type="button" class="menu-toggle" id="menu">Patterns</button>
+    <div class="backdrop" id="backdrop" hidden></div>
+    <header class="topbar">
+      <button type="button" class="icon-btn" id="menu" aria-label="Open pattern list">
+        <span class="hamburger"></span>
+      </button>
+      <a class="logo" href="#dispatch">
+        <span class="logo-mark">P</span>
+        <span class="logo-text">DSA Patterns</span>
+      </a>
+      <label class="search">
+        <span class="visually-hidden">Search patterns</span>
+        <input id="search" type="search" placeholder="Search patterns…" autocomplete="off" />
+      </label>
+      <button type="button" class="icon-btn theme-btn" id="theme" aria-label="Toggle color theme">
+        <span class="theme-icon" aria-hidden="true"></span>
+      </button>
+    </header>
+
     <div class="shell">
       <aside class="sidebar" id="sidebar">
-        <div class="brand">
-          <h1>DSA pattern cheatsheet</h1>
-          <p>Invariants over APIs. Python maps 1:1 to Java.</p>
-        </div>
-        <nav id="nav"></nav>
+        <p class="nav-caption">Start here</p>
+        <nav id="nav-start"></nav>
+        <p class="nav-caption">Core patterns</p>
+        <nav id="nav-must"></nav>
+        <p class="nav-caption">Also worth it</p>
+        <nav id="nav-high"></nav>
       </aside>
+
       <main class="main">
-        <p class="lede">
-          Mechanical rules that stop off-by-one bugs in Tier-1 DSA rounds.
-          Read the constraint, lock the pattern, then write the loop so the
-          invariant cannot break.
-        </p>
-        <div class="stats">
-          <div class="stat"><strong>11</strong><span>Must-drill families</span></div>
-          <div class="stat"><strong>3</strong><span>Added high-ROI topics</span></div>
-          <div class="stat"><strong>3</strong><span>Parked as situational</span></div>
-        </div>
-        <p class="note">
-          Added: heaps / Top-K, linked lists, prefix / difference arrays.
-          Parked: XOR trie, bitmask DP, interval DP. Fenwick and KMP omitted.
-        </p>
-        <hr class="hr" />
         <article id="page"></article>
       </main>
     </div>
+
     <script src="./content.js"></script>
     <script src="./app.js"></script>
   </body>
