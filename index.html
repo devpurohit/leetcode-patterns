@@ -17,7 +17,7 @@
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
-    <div class="backdrop" id="backdrop" hidden></div>
+    <div class="backdrop" id="backdrop"></div>
     <header class="topbar">
       <button type="button" class="icon-btn" id="menu" aria-label="Open pattern list">
         <span class="hamburger"></span>
@@ -26,10 +26,10 @@
         <span class="logo-mark">P</span>
         <span class="logo-text">DSA Patterns</span>
       </a>
-      <label class="search">
-        <span class="visually-hidden">Search patterns</span>
+      <div class="search">
+        <label class="visually-hidden" for="search">Search patterns</label>
         <input id="search" type="search" placeholder="Search patterns…" autocomplete="off" />
-      </label>
+      </div>
       <button type="button" class="icon-btn theme-btn" id="theme" aria-label="Toggle color theme">
         <span class="theme-icon" aria-hidden="true"></span>
       </button>

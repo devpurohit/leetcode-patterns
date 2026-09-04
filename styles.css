@@ -82,6 +82,7 @@ a:hover { text-decoration: underline; }
   overflow: hidden;
   clip: rect(0, 0, 0, 0);
   border: 0;
+  pointer-events: none;
 }
 
 .topbar {
@@ -93,6 +94,7 @@ a:hover { text-decoration: underline; }
   align-items: center;
   gap: 12px;
   padding: 0 16px;
+  overflow: hidden;
   border-bottom: 1px solid var(--stroke);
   background: color-mix(in srgb, var(--bg) 88%, transparent);
   backdrop-filter: blur(12px);
@@ -124,6 +126,7 @@ a:hover { text-decoration: underline; }
 
 .search {
   flex: 1;
+  min-width: 0;
   max-width: 420px;
   margin-left: 8px;
 }
@@ -194,7 +197,7 @@ a:hover { text-decoration: underline; }
 
 .shell {
   display: grid;
-  grid-template-columns: var(--nav-w) 1fr;
+  grid-template-columns: var(--nav-w) minmax(0, 1fr);
   min-height: calc(100vh - var(--topbar-h));
 }
 
@@ -231,7 +234,10 @@ a:hover { text-decoration: underline; }
   border-radius: 10px;
   font: inherit;
   margin-bottom: 2px;
+  text-decoration: none;
 }
+
+a.nav-btn:hover { text-decoration: none; }
 
 .nav-btn:hover { background: var(--bg-hover); }
 
@@ -398,6 +404,7 @@ p.note { color: var(--text-muted); }
   cursor: pointer;
   font: inherit;
   box-shadow: none;
+  text-decoration: none;
   transition: transform 0.15s ease, border-color 0.15s ease;
 }
 
@@ -633,6 +640,13 @@ pre {
 }
 
 .backdrop {
+  display: none;
+  pointer-events: none;
+}
+
+.backdrop.is-open {
+  display: block;
+  pointer-events: auto;
   position: fixed;
   inset: 0;
   background: rgba(0, 0, 0, 0.45);

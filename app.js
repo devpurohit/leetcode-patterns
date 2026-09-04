@@ -52,10 +52,16 @@ function highlightJava(code) {
     .join("");
 }
 
+function linkifyCell(text) {
+  const item = CONTENT.nav.find((n) => n.label === text);
+  if (!item) return escapeHtml(text);
+  return `<a href="#${item.id}">${escapeHtml(text)}</a>`;
+}
+
 function renderTable(table) {
   const head = table.headers.map((h) => `<th>${escapeHtml(h)}</th>`).join("");
   const body = table.rows
-    .map((row) => `<tr>${row.map((c) => `<td>${escapeHtml(c)}</td>`).join("")}</tr>`)
+    .map((row) => `<tr>${row.map((c) => `<td>${linkifyCell(c)}</td>`).join("")}</tr>`)
     .join("");
   return `<div class="table-wrap"><table><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>`;
 }
@@ -109,10 +115,10 @@ function renderCards(block) {
     .map((item) => {
       const nav = CONTENT.nav.find((n) => n.id === item.id);
       const roi = nav ? nav.roi : "must";
-      return `<button type="button" class="card" data-go="${escapeHtml(item.id)}">
+      return `<a class="card" href="#${escapeHtml(item.id)}">
         <div class="card-top"><h3>${escapeHtml(item.title)}</h3>${pill(roi)}</div>
         <p>${escapeHtml(item.text)}</p>
-      </button>`;
+      </a>`;
     })
     .join("")}</div>`;
 }
@@ -185,15 +191,12 @@ function renderNavGroup(el, items, active, query) {
   el.innerHTML = filtered
     .map((item) => {
       const on = item.id === active ? " active" : "";
-      return `<button type="button" class="nav-btn${on}" data-id="${item.id}">
+      return `<a class="nav-btn${on}" href="#${item.id}">
         <span class="nav-top"><span class="nav-label">${escapeHtml(item.label)}</span>${pill(item.roi)}</span>
         <span class="nav-blurb">${escapeHtml(item.blurb)}</span>
-      </button>`;
+      </a>`;
     })
     .join("");
-  el.querySelectorAll(".nav-btn").forEach((btn) => {
-    btn.addEventListener("click", () => select(btn.dataset.id, true));
-  });
 }
 
 function renderNav(active) {
@@ -212,7 +215,7 @@ function renderNav(active) {
 
 function closeSidebar() {
   $("#sidebar").classList.remove("open");
-  $("#backdrop").hidden = true;
+  $("#backdrop").classList.remove("is-open");
 }
 
 function select(id, pushHash) {
@@ -233,9 +236,6 @@ function select(id, pushHash) {
   }
 
   $("#page").innerHTML = head + page.blocks.map(renderBlock).join("");
-  $("#page").querySelectorAll("[data-go]").forEach((btn) => {
-    btn.addEventListener("click", () => select(btn.dataset.go, true));
-  });
   $("#page").querySelectorAll("[data-copy]").forEach((btn) => {
     btn.addEventListener("click", async () => {
       const pre = btn.closest(".code-block").querySelector("pre");
@@ -268,11 +268,15 @@ function boot() {
   }
 
   const hash = (location.hash || "#dispatch").slice(1);
-  select(CONTENT.pages[hash] ? hash : "dispatch", false);
+  try {
+    select(CONTENT.pages[hash] ? hash : "dispatch", false);
+  } catch (err) {
+    document.title = "DSA Patterns";
+  }
 
   $("#menu").addEventListener("click", () => {
     const open = $("#sidebar").classList.toggle("open");
-    $("#backdrop").hidden = !open;
+    $("#backdrop").classList.toggle("is-open", open);
   });
   $("#backdrop").addEventListener("click", closeSidebar);
   $("#theme").addEventListener("click", () => {
